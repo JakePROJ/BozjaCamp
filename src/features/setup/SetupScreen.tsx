@@ -44,7 +44,7 @@ export function SetupScreen(): ReactElement {
   };
 
   return (
-    <Screen>
+    <Screen top="scene">
       <AppText variant="title">Let’s lose some weight</AppText>
       <AppText>
         These answers set how much you can eat each day. Your age and height are used once

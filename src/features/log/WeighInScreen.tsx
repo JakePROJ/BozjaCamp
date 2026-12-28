@@ -29,7 +29,7 @@ export function WeighInScreen(): ReactElement {
   };
 
   return (
-    <Screen hasHeader>
+    <Screen top="header">
       <TextField
         testID="weight"
         label="Weight today (kg)"

@@ -2,6 +2,7 @@ import type { ReactElement } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { AppText } from './AppText';
+import { fonts } from './fonts';
 import { cornerRadius, MINIMUM_TOUCH_SIZE, spacing, usePalette } from './theme';
 
 interface TextFieldProps {
@@ -25,11 +26,13 @@ export function TextField({ label, error, ...input }: TextFieldProps): ReactElem
       <TextInput
         accessibilityLabel={hasError ? `${label}. ${error}` : label}
         maxLength={MAX_LENGTH}
+        cursorColor={palette.accent}
+        selectionColor={palette.accent}
         style={[
           styles.input,
           {
             color: palette.text,
-            backgroundColor: palette.background,
+            backgroundColor: palette.surface,
             borderColor: hasError ? palette.error : palette.border,
           },
         ]}
@@ -48,6 +51,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.small,
     borderWidth: 1.5,
     borderRadius: cornerRadius,
+    fontFamily: fonts.text,
     fontSize: 20,
   },
 });

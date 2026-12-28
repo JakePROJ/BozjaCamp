@@ -55,7 +55,7 @@ export function LogEntryScreen(props: LogEntryScreenProps): ReactElement {
   };
 
   return (
-    <Screen hasHeader>
+    <Screen top="header">
       <TextField
         testID="name"
         label={nameLabel}

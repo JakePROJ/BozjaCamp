@@ -21,7 +21,7 @@ export function ReviewScreen(): ReactElement | null {
   const outcome = resultText(result);
   const next = changeText(change);
   return (
-    <Screen hasHeader>
+    <Screen top="header">
       <AppText variant="title">{outcome.title}</AppText>
       <AppText>{outcome.detail}</AppText>
       <Panel>

@@ -54,6 +54,19 @@ health source in the code, and any new limit must too.
 - Plain words. No jargon, and no unexplained numbers.
 - New features must not add steps to the daily path. Put depth behind it.
 
+## Look
+
+A quiet camp at dusk: moonlight, silk, wildflowers and crystal. Strong, with a delicate
+fantasy touch. Never military, and never aimed at one gender.
+
+- Clarity beats decoration. Text never sits on artwork, and trim never carries meaning.
+- Dark mode is dusk and light mode is daylight. Colours live in `src/ui/palettes.ts`, where
+  tests hold them to WCAG AA. Artwork colours live in `src/ui/scene/sceneColours.ts`.
+- Philosopher is for headings, buttons and large numbers. Nunito Sans is for the rest.
+- All artwork is original. It may recall fantasy games, but it never copies their logos,
+  characters, icons, fonts or screens.
+- Icons and the splash image are generated from the drawings in `assets/source`.
+
 ## Architecture
 
 | Folder         | Holds                                      | May import             |

@@ -1,7 +1,9 @@
 import type { ReactElement } from 'react';
 import { StyleSheet, Text, type TextProps } from 'react-native';
 
-import { usePalette, type Palette } from './theme';
+import { fonts } from './fonts';
+import type { Palette } from './palettes';
+import { usePalette } from './theme';
 
 interface AppTextProps extends TextProps {
   readonly variant?: keyof typeof variants;
@@ -26,9 +28,10 @@ export function AppText({
 }
 
 const variants = StyleSheet.create({
-  figure: { fontSize: 72, fontWeight: '800', fontVariant: ['tabular-nums'] },
-  title: { fontSize: 30, fontWeight: '800' },
-  heading: { fontSize: 20, fontWeight: '700' },
-  strong: { fontSize: 17, fontWeight: '700' },
-  body: { fontSize: 17, lineHeight: 24 },
+  figure: { fontFamily: fonts.display, fontSize: 84, lineHeight: 96 },
+  title: { fontFamily: fonts.display, fontSize: 32, lineHeight: 40 },
+  heading: { fontFamily: fonts.display, fontSize: 23, lineHeight: 30 },
+  button: { fontFamily: fonts.display, fontSize: 20, lineHeight: 26 },
+  strong: { fontFamily: fonts.strongText, fontSize: 17, lineHeight: 25 },
+  body: { fontFamily: fonts.text, fontSize: 17, lineHeight: 25 },
 });
