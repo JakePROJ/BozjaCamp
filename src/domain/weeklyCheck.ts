@@ -1,7 +1,7 @@
 import { addDays, type LocalDate } from './localDate';
 import { roundToDisplayStep, type Grams, type WeighIn } from './weight';
 
-const DAYS_PER_WEEK = 7;
+export const DAYS_PER_WEEK = 7;
 
 /** Fewer weigh-ins than this and one odd day can decide the week. */
 export const MIN_WEIGH_INS_PER_WEEK = 3;
@@ -12,8 +12,10 @@ export const MAX_WEEKLY_LOSS_RATIO = 0.01;
 export interface WeekToCheck {
   readonly weekStart: LocalDate;
   readonly weighIns: readonly WeighIn[];
-  /** Last week's average, or the starting weight in week one. */
+  /** The last week with a result, or the starting weight if there is none. */
   readonly baseline: Grams;
+  /** More than one when the weeks in between had too few weigh-ins. */
+  readonly weeksSinceBaseline: number;
   readonly goal: Grams;
 }
 
@@ -46,7 +48,8 @@ export function checkWeek(week: WeekToCheck): WeeklyResult {
 
   if (average <= week.goal) return { kind: 'goalReached', ...measured };
   if (changeGrams >= 0) return { kind: 'needsChange', ...measured };
-  if (-changeGrams > week.baseline * MAX_WEEKLY_LOSS_RATIO) {
+  const maxLoss = week.baseline * MAX_WEEKLY_LOSS_RATIO * week.weeksSinceBaseline;
+  if (-changeGrams > maxLoss) {
     return { kind: 'losingTooFast', ...measured };
   }
   return { kind: 'onTrack', ...measured };

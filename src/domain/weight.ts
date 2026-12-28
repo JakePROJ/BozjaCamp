@@ -23,3 +23,7 @@ export function gramsFromKilograms(kilograms: number): Grams {
 export function roundToDisplayStep(grams: number): Grams {
   return (Math.round(grams / DISPLAY_STEP_GRAMS) * DISPLAY_STEP_GRAMS) as Grams;
 }
+
+export function formatKilograms(grams: number): string {
+  return `${(roundToDisplayStep(grams) / 1000).toFixed(1)} kg`;
+}
