@@ -11,7 +11,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build-and-try:
-    runs-on: macos-26
+    # Expo SDK 58 targets the iOS 27 SDK, which comes with Xcode 27.
+    runs-on: xcode-27
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -23,12 +24,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Use the newest released Xcode
-        run: |
-          ls -d /Applications/Xcode*.app
-          newest=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
-          sudo xcode-select -s "$newest"
-          xcodebuild -version
       - run: npm ci
       - run: npx expo prebuild --platform ios --no-install
       - run: pod install
