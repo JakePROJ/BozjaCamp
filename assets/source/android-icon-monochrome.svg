@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(512 512) scale(0.95)">
+<path d="M150 -205 A255 255 0 1 0 205 150 A205 205 0 1 1 150 -205 Z" fill="#fff"/>
+<g transform="translate(62 -18) scale(1.02)">
+<path d="M0 -215 L-72 -62 L0 215 Z" fill="#fff"/><path d="M0 -215 L72 -62 L0 215 Z" fill="#fff"/><path d="M0 -215 L-24 -50 L0 215 L24 -50 Z" fill="#fff"/></g>
+<path transform="translate(205 -165) scale(42)" d="M0 -1 Q0.15 -0.15 1 0 Q0.15 0.15 0 1 Q-0.15 0.15 -1 0 Q-0.15 -0.15 0 -1 Z" fill="#fff"/></g></svg>

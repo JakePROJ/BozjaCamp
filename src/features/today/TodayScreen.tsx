@@ -8,6 +8,7 @@ import { useJournal } from '@/features/journal/JournalProvider';
 import { SaveFailedNotice } from '@/features/journal/SaveFailedNotice';
 import { useToday } from '@/features/journal/useToday';
 import { AppText } from '@/ui/AppText';
+import { Divider } from '@/ui/Divider';
 import { Screen } from '@/ui/Screen';
 
 import { CalorieSummary } from './CalorieSummary';
@@ -21,11 +22,12 @@ export function TodayScreen(): ReactElement {
   const today = useToday();
   const day = summariseDay(journal, today);
   return (
-    <Screen>
+    <Screen top="scene">
       <SaveFailedNotice />
       <WeekPanel journal={journal} today={today} />
       <CalorieSummary day={day} dailyCalories={journal.plan.dailyCalories} />
       <TodayActions weighedIn={day.weighedIn} />
+      <Divider />
       <View>
         <AppText variant="heading">{formatKilograms(latestWeight(journal))}</AppText>
         <AppText colour="mutedText">{weightText(journal)}</AppText>
