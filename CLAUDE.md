@@ -18,13 +18,21 @@ must change.**
 
 ### How the weekly check works
 
-| Decision                                     | Reason                                                        |
-| -------------------------------------------- | ------------------------------------------------------------- |
-| Compare this week's average with last week's | Water moves weight daily and can hide or fake a week's result |
-| Week one compares with the starting weight   | There is no previous week yet                                 |
-| "The same" means the same to 0.1 kg          | The result must match the numbers on screen                   |
-| Fewer than 3 weigh-ins gives no verdict      | One odd day would decide the week                             |
-| The check stops asking for loss at the goal  | The app must not push anyone below their goal                 |
+| Decision                                                        | Reason                                                        |
+| --------------------------------------------------------------- | ------------------------------------------------------------- |
+| Compare this week's average with last week's                    | Water moves weight daily and can hide or fake a week's result |
+| Week one compares with the starting weight                      | There is no previous week yet                                 |
+| "The same" means the same to 0.1 kg                             | The result must match the numbers on screen                   |
+| Fewer than 3 weigh-ins gives no verdict                         | One odd day would decide the week                             |
+| After such a week, compare with the last week that had a result | Otherwise the loss or gain in between would be missed         |
+| The check stops asking for loss at the goal                     | The app must not push anyone below their goal                 |
+
+### How a change is chosen
+
+`src/domain/change.ts` picks one, in this order, so calories are only cut once the basics
+are in place: log food on at least 5 days, meet the current target, move for 150 minutes a
+week, then lower the target by 100. Exercise never adds to the calories left, because
+estimates of calories burned are too rough to eat against.
 
 ### Safety limits
 
@@ -35,8 +43,8 @@ These outrank the product rule. Do not weaken them to make a feature work.
 - Do not accept a goal weight below a healthy BMI, or a user under 18.
 - Never shame the user. State what happened, then what to do next.
 
-The first is built. The others must ship with the feature they protect. Calorie and BMI
-limits must cite a published health source in the code.
+All of these are built and tested in `src/domain`. Calorie and BMI limits cite a published
+health source in the code, and any new limit must too.
 
 ## Simplicity
 
@@ -90,6 +98,7 @@ limits must cite a published health source in the code.
 ## Definition of done
 
 1. `npm run verify` passes: formatting, types, lint, tests, coverage.
-2. Screens were looked at in light and dark mode, and at a large font size.
-3. The change is one focused pull request that says what changed and why.
-4. This file is updated if a decision in it changed.
+2. The **Android test build** passes: the APK installs and works on an emulator.
+3. Screens were looked at in light and dark mode, and at a large font size.
+4. The change is one focused pull request that says what changed and why.
+5. This file is updated if a decision in it changed.

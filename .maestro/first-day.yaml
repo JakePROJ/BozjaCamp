@@ -1,0 +1,64 @@
+appId: com.jakeproj.bozjacamp
+name: Set up, log food, and find it again after a restart
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Let’s lose some weight'
+    timeout: 60000
+- takeScreenshot: 1-setup
+- tapOn: 'Male'
+- tapOn:
+    id: ageYears
+- inputText: '35'
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: heightCm
+- tapOn:
+    id: heightCm
+- inputText: '180'
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: weightKg
+- tapOn:
+    id: weightKg
+- inputText: '90'
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: goalKg
+- tapOn:
+    id: goalKg
+- inputText: '75'
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: start
+- tapOn:
+    id: start
+- extendedWaitUntil:
+    visible: '0 eaten of 1750'
+    timeout: 15000
+- tapOn:
+    id: add-food
+- tapOn:
+    id: name
+- inputText: 'Porridge'
+- tapOn:
+    id: amount
+- inputText: '350'
+- takeScreenshot: 2-add-food
+- hideKeyboard
+- tapOn:
+    id: save
+- extendedWaitUntil:
+    visible: '350 eaten of 1750'
+    timeout: 15000
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: '350 eaten of 1750'
+    timeout: 30000
+- takeScreenshot: 3-today-after-restart
