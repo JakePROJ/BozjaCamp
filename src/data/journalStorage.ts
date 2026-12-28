@@ -1,5 +1,5 @@
 import type { Journal } from '../domain/journal';
-import { SCHEMA_VERSION, storedJournal } from './journalSchema';
+import { decodeJournal, encodeJournal } from './journalSchema';
 import { keyValueStore } from './keyValueStore';
 
 const JOURNAL_KEY = 'journal';
@@ -14,13 +14,13 @@ export async function loadJournal(): Promise<LoadedJournal> {
   try {
     const text = await keyValueStore.read(JOURNAL_KEY);
     if (text === null) return { kind: 'empty' };
-    return { kind: 'found', journal: storedJournal.parse(JSON.parse(text)).journal };
+    const journal = decodeJournal(text);
+    return journal === null ? { kind: 'unreadable' } : { kind: 'found', journal };
   } catch {
     return { kind: 'unreadable' };
   }
 }
 
 export function saveJournal(journal: Journal): Promise<void> {
-  const text = JSON.stringify({ version: SCHEMA_VERSION, journal });
-  return keyValueStore.write(JOURNAL_KEY, text);
+  return keyValueStore.write(JOURNAL_KEY, encodeJournal(journal));
 }

@@ -8,6 +8,8 @@ show_device_state() {
 }
 trap show_device_state ERR
 
+# The emulator's own launcher sometimes freezes, and its pop-up then covers the app.
+adb shell settings put global hide_error_dialogs 1
 adb install BozjaCamp.apk
 maestro test .maestro/first-day.yaml
 adb shell cmd uimode night yes

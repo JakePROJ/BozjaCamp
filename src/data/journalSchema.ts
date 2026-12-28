@@ -4,7 +4,7 @@ import { isLocalDate, type LocalDate } from '../domain/localDate';
 import type { Journal } from '../domain/journal';
 import type { Grams } from '../domain/weight';
 
-export const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 1;
 
 const localDate = z.custom<LocalDate>(
   (value) => typeof value === 'string' && isLocalDate(value),
@@ -37,4 +37,17 @@ const journal: z.ZodType<Journal> = z.object({
   reviews: z.array(z.object({ weekStart: localDate, change })),
 });
 
-export const storedJournal = z.object({ version: z.literal(SCHEMA_VERSION), journal });
+const storedJournal = z.object({ version: z.literal(SCHEMA_VERSION), journal });
+
+export function encodeJournal(journalToEncode: Journal): string {
+  return JSON.stringify({ version: SCHEMA_VERSION, journal: journalToEncode });
+}
+
+/** Returns null if the text is not a complete journal this version understands. */
+export function decodeJournal(text: string): Journal | null {
+  try {
+    return storedJournal.parse(JSON.parse(text)).journal;
+  } catch {
+    return null;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "BozjaCamp",
+  "short_name": "BozjaCamp",
+  "description": "A simple weight-loss app. Your data stays on your phone.",
+  "id": "/BozjaCamp/",
+  "start_url": "/BozjaCamp/",
+  "scope": "/BozjaCamp/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1B1528",
+  "theme_color": "#1B1528",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
