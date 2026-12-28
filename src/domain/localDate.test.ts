@@ -1,4 +1,4 @@
-import { addDays, parseLocalDate } from './localDate';
+import { addDays, daysBetween, parseLocalDate } from './localDate';
 
 describe('parseLocalDate', () => {
   it('accepts a calendar day', () => {
@@ -20,5 +20,12 @@ describe('addDays', () => {
     ['2027-01-01', -1, '2026-12-31'],
   ])('%s plus %i days is %s', (start, days, expected) => {
     expect(addDays(parseLocalDate(start), days)).toBe(expected);
+  });
+});
+
+describe('daysBetween', () => {
+  it('counts days across a clock change', () => {
+    const before = parseLocalDate('2027-03-27');
+    expect(daysBetween(before, parseLocalDate('2027-03-29'))).toBe(2);
   });
 });

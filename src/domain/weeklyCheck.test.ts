@@ -16,6 +16,7 @@ function week(
       weight: gramsFromKilograms(kilograms),
     })),
     baseline: gramsFromKilograms(90),
+    weeksSinceBaseline: 1,
     goal: gramsFromKilograms(75),
     ...overrides,
   };
@@ -53,6 +54,11 @@ describe('checkWeek', () => {
   it('allows a loss of exactly 1% and flags anything above it', () => {
     expect(checkWeek(week([89.1, 89.1, 89.1])).kind).toBe('onTrack');
     expect(checkWeek(week([89, 89, 89])).kind).toBe('losingTooFast');
+  });
+
+  it('allows more loss when weeks without a result were skipped', () => {
+    const twoWeeks = week([88.5, 88.5, 88.5], { weeksSinceBaseline: 2 });
+    expect(checkWeek(twoWeeks).kind).toBe('onTrack');
   });
 
   it('stops asking for loss once the goal is reached', () => {

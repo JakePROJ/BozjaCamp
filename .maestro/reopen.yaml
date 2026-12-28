@@ -1,0 +1,8 @@
+appId: com.jakeproj.bozjacamp
+name: Show the Today screen in dark mode with large text
+---
+- launchApp
+- extendedWaitUntil:
+    visible: '350 eaten of 1750'
+    timeout: 30000
+- takeScreenshot: 4-dark-large-text
