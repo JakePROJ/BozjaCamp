@@ -111,7 +111,8 @@ fantasy touch. Never military, and never aimed at one gender.
 ## Definition of done
 
 1. `npm run verify` passes: formatting, types, lint, tests, coverage.
-2. The **Android test build** passes: the APK installs and works on an emulator.
+2. The **Android test build** and **iOS test build** pass: the app installs and works on an
+   emulator and on an iPhone simulator.
 3. Screens were looked at in light and dark mode, and at a large font size.
 4. The change is one focused pull request that says what changed and why.
 5. This file is updated if a decision in it changed.

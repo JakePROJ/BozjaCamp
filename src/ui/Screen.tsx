@@ -22,7 +22,7 @@ export function Screen({ children, top = 'nothing' }: ScreenProps): ReactElement
       style={[styles.fill, { backgroundColor: palette.background }]}
     >
       <KeyboardAvoidingView behavior="padding" style={styles.fill}>
-        <ScrollView keyboardShouldPersistTaps="handled">
+        <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
           {top === 'scene' && <CampScene />}
           <View style={styles.content}>{children}</View>
         </ScrollView>
