@@ -21,3 +21,8 @@ npm run verify
 ```
 
 Read [CLAUDE.md](CLAUDE.md) before changing anything.
+
+## Get an Android test build
+
+Every pull request builds an installable APK. Open its **Android test build** run on GitHub
+and download **BozjaCamp-apk**. It is signed with a debug key, so it is for testing only.
