@@ -4,6 +4,7 @@ import type { Sex } from '@/domain/calories';
 import { startJournal } from '@/domain/journal';
 import { parseNumber } from '@/domain/numberInput';
 import { createPlan } from '@/domain/setup';
+import { BackupLink } from '@/features/backup/BackupLink';
 import { useJournalStore } from '@/features/journal/JournalProvider';
 import { useToday } from '@/features/journal/useToday';
 import { AppText } from '@/ui/AppText';
@@ -69,6 +70,7 @@ export function SetupScreen(): ReactElement {
         an eating disorder.
       </AppText>
       <Button testID="start" label="Start" onPress={start} />
+      <BackupLink label="Restore a backup" />
     </Screen>
   );
 }

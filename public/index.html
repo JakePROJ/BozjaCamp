@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>%WEB_TITLE%</title>
+    <meta
+      name="description"
+      content="A simple weight-loss app. Your data stays on your phone."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="manifest" href="/BozjaCamp/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/BozjaCamp/icon-180.png" />
+    <meta name="apple-mobile-web-app-title" content="BozjaCamp" />
+    <!-- The backgrounds from src/ui/palettes.ts, shown before the app has loaded. -->
+    <meta name="theme-color" content="#FBF7F9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1B1528" media="(prefers-color-scheme: dark)" />
+    <style id="expo-reset">
+      :root {
+        color-scheme: light dark;
+      }
+      html,
+      body {
+        height: 100%;
+        background: #fbf7f9;
+      }
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background: #1b1528;
+        }
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>BozjaCamp needs JavaScript to run.</noscript>
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/BozjaCamp/service-worker.js');
+      }
+      // Asks the browser not to clear the journal when it runs low on space.
+      navigator.storage?.persist?.();
+    </script>
+  </body>
+</html>

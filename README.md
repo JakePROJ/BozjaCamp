@@ -26,3 +26,17 @@ Read [CLAUDE.md](CLAUDE.md) before changing anything.
 
 Every pull request builds an installable APK. Open its **Android test build** run on GitHub
 and download **BozjaCamp-apk**. It is signed with a debug key, so it is for testing only.
+
+## Use it on an iPhone
+
+Open <https://jakeproj.github.io/BozjaCamp/> in Safari, tap Share and choose **Add to Home
+Screen**. Everything you enter stays on that phone. Save a backup from the bottom of the
+Today screen now and then.
+
+It is published from `main`. To build and test it yourself:
+
+```sh
+npm run web:build
+npx playwright install webkit chromium
+npm run web:test
+```
