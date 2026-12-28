@@ -40,3 +40,18 @@ npm run web:build
 npx playwright install webkit chromium
 npm run web:test
 ```
+
+## Try the native app on an iPhone
+
+Install **Expo Go** from the App Store and sign in to a free Expo account. On a computer on
+the same Wi-Fi, sign in to the same account and start the app:
+
+```sh
+npx expo login
+npm start
+```
+
+Scan the code with the iPhone's camera. The app runs while the computer does. A standalone
+app on an iPhone needs a paid Apple Developer account.
+
+Every pull request also builds the app for iPhone and uses it on a simulator.

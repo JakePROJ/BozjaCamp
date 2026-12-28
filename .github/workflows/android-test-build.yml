@@ -64,7 +64,7 @@ jobs:
           target: google_apis
           profile: pixel_6
           disable-animations: true
-          script: .github/scripts/try-app.sh
+          script: .github/scripts/try-android-app.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
