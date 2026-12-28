@@ -1,6 +1,8 @@
 # BozjaCamp
 
-A weight-loss app for iOS and Android. These rules apply to every change, whoever or
+A weight-loss app for Android and iPhone. Android gets an installed app. iPhones get a Home
+Screen app, published on GitHub Pages, because installing on an iPhone needs a paid account.
+The native iPhone app stays possible, so nothing may rely on the web alone. These rules apply to every change, whoever or
 whatever writes it. Expo-specific guidance is in @AGENTS.md; where the two disagree, this
 file wins.
 
@@ -80,6 +82,8 @@ fantasy touch. Never military, and never aimed at one gender.
 - Domain code never reads the clock, storage or the network. Pass values in.
 - Stored data carries a schema version and is validated when read. Migrations are tested.
 - Never lose or silently discard user data. Failed saves are shown to the user.
+- Code that only suits one platform goes in a `.web.ts` file beside its native version.
+- Home Screen data can be lost if the app is deleted, so backups must keep working there.
 - Health data stays on the device unless the user explicitly chooses otherwise. Never log it.
 
 ## Code
@@ -112,6 +116,7 @@ fantasy touch. Never military, and never aimed at one gender.
 
 1. `npm run verify` passes: formatting, types, lint, tests, coverage.
 2. The **Android test build** passes: the APK installs and works on an emulator.
-3. Screens were looked at in light and dark mode, and at a large font size.
-4. The change is one focused pull request that says what changed and why.
-5. This file is updated if a decision in it changed.
+3. The **Home Screen app** build passes in Safari's engine.
+4. Screens were looked at in light and dark mode, and at a large font size.
+5. The change is one focused pull request that says what changed and why.
+6. This file is updated if a decision in it changed.

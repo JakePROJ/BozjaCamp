@@ -2,10 +2,12 @@
 module.exports = {
   preset: 'jest-expo',
   moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
+  testMatch: ['**/*.test.{ts,tsx}'],
   collectCoverageFrom: [
     'src/domain/**/*.ts',
     'src/data/**/*.ts',
     '!src/data/keyValueStore*.ts',
+    '!src/data/backupFiles*.ts',
     '!src/**/*.test.ts',
   ],
   coverageThreshold: {

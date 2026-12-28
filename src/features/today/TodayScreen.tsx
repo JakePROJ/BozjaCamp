@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { removeExercise, removeFood } from '@/domain/journal';
 import { latestWeight, summariseDay } from '@/domain/today';
 import { formatKilograms } from '@/domain/weight';
+import { BackupLink } from '@/features/backup/BackupLink';
 import { useJournal } from '@/features/journal/JournalProvider';
 import { SaveFailedNotice } from '@/features/journal/SaveFailedNotice';
 import { useToday } from '@/features/journal/useToday';
@@ -54,6 +55,7 @@ export function TodayScreen(): ReactElement {
           replace(removeExercise(journal, id));
         }}
       />
+      <BackupLink label="Back up or restore" />
     </Screen>
   );
 }

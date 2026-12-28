@@ -74,6 +74,7 @@ module.exports = defineConfig([
       ],
     },
   },
+  { files: ['web/**/*.js'], languageOptions: { globals: { __FILES__: 'readonly' } } },
   { files: ['*.config.js'], languageOptions: { globals: { __dirname: 'readonly' } } },
   { files: ['**/*.test.{ts,tsx}'], rules: { 'max-lines-per-function': 'off' } },
   prettier,
